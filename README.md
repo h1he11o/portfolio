@@ -69,11 +69,45 @@ https://github.com/ilililil-gif/TermProject
 
 ### 실행 방법
 
-JDK 17, Node.js 20 이상. 터미널 2개에서 실행하고 `http://localhost:5173`을 연다.
+필요한 것: Git, JDK 17 이상, Node.js 20 이상
 
-```bash
-cd backend && ./gradlew bootRun            # Windows: .\gradlew.bat bootRun
-cd frontend && npm install && npm run dev
+**1. 코드 받기**
+
+```powershell
+git clone https://github.com/ilililil-gif/TermProject.git
 ```
 
-테스트 계정은 `SEED_USER_PASSWORD`, `SEED_ADMIN_PASSWORD` 환경변수를 주면 생긴다. 자세한 설정은 [저장소 README](https://github.com/ilililil-gif/TermProject#readme)에 있다.
+**2. 백엔드 실행 (터미널 1, 8080 포트)**
+
+예시 계정을 만들 비밀번호를 정해서 넣는다. 8자 이상이어야 한다.
+
+```powershell
+cd TermProject/backend
+$env:SEED_USER_PASSWORD='<사용자 비밀번호>'
+$env:SEED_ADMIN_PASSWORD='<관리자 비밀번호>'
+.\gradlew.bat bootRun
+```
+
+**3. 프론트 실행 (터미널 2, 5173 포트)**
+
+```powershell
+cd TermProject/frontend
+npm install
+npm run dev
+```
+
+**4. 접속**
+
+`http://localhost:5173`을 열고 `user1`, `user2`(일반) 또는 `admin`(관리자)으로 로그인한다. 예시 상품과 공개 코디가 자동으로 들어 있다.
+
+**테스트**
+
+```powershell
+cd TermProject/backend; .\gradlew.bat test
+```
+
+```powershell
+cd TermProject/frontend; npm test -- --run
+```
+
+macOS·Linux 명령, AI 기능 설정(`GEMINI_API_KEY`), 배포 방법은 [저장소 README](https://github.com/ilililil-gif/TermProject#readme)에 있다.
