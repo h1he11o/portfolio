@@ -69,7 +69,7 @@ https://github.com/ilililil-gif/TermProject
 
 ### 실행 방법
 
-필요한 것: Git, JDK 17 이상, Node.js 20 이상
+필요한 것: Git, JDK 17 이상, Node.js 22.22.2 이상 또는 24.15 이상
 
 **1. 코드 받기**
 
